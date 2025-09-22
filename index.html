@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Career Coach</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --border-color: #e5e7eb;
+            --sidebar-bg: #f9fafb;
+            --sidebar-hover: #f3f4f6;
+            --text-muted: #6b7280;
+        }
+            [data-theme="dark"] {
+            --primary-color: #3b82f6;
+            --secondary-color: #1e40af;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #f8fafc;
+            --light-color: #1f2937;
+            --border-color: #374151;
+            --sidebar-bg: #111827;
+            --sidebar-hover: #1f2937;
+            --text-muted: #9ca3af;
+        }
+
+        [data-theme="dark"] body {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        [data-theme="dark"] .main-content {
+            background: #1e293b;
+        }
+
+        [data-theme="dark"] .page-content {
+            background: #1e293b;
+        }
+
+        [data-theme="dark"] .form-section,
+        [data-theme="dark"] .upload-section,
+        [data-theme="dark"] .results-section,
+        [data-theme="dark"] .result-card {
+            background: #1e293b;
+            border-color: #374151;
+        }
+
+        [data-theme="dark"] .chat-container {
+            background: #1e293b;
+            border-color: #374151;
+        }
+
+        [data-theme="dark"] .chat-messages {
+            background: #111827;
+        }
+
+        [data-theme="dark"] .message-content {
+            background: #374151;
+            color: #f8fafc;
+        }
+
+        [data-theme="dark"] .user-message .message-content {
+            background: var(--primary-color);
+            color: white;
+        }
+        /* Text contrast improvements */
+        [data-theme="dark"] .form-control {
+            background: #374151;
+            border-color: #4b5563;
+            color: #f8fafc;
+        }
+
+        [data-theme="dark"] .form-control:focus {
+            background: #374151;
+            border-color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .btn-primary {
+            background: #3b82f6;
+        }
+
+        [data-theme="dark"] .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        [data-theme="dark"] ::placeholder {
+            color: #9ca3af;
+        }
+
+        /* Status indicators */
+        [data-theme="dark"] .status-indicator {
+            background: #1e40af;
+            border-color: #3b82f6;
+            color: #dbeafe;
+        }
+        /* Dark mode content header (ATS, Roadmap, Planning, Settings, Feedback) */
+        [data-theme="dark"] .content-header {
+            background: #111827; /* sayfa arka planından 1 ton koyu */
+            border-bottom: 1px solid #374151;
+            color: #f8fafc;
+        }
+
+        /* Scrollbar styling for dark mode */
+        [data-theme="dark"] ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        [data-theme="dark"] ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+
+        [data-theme="dark"] ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 3px;
+        }
+        /* Dark mode butonlar */
+        [data-theme="dark"] .btn-primary {
+            background: #7c3aed;   /* mor */
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .btn-primary:hover {
+            background: #6d28d9;   /* koyu mor */
+        }
+
+        /* Dark mode chat baloncukları */
+        [data-theme="dark"] .ai-message .message-content {
+            background: #4c1d95;  /* koyu mor baloncuk */
+            color: #f8fafc;
+        }
+
+        [data-theme="dark"] .user-message .message-content {
+            background: #7c3aed;  /* canlı mor */
+            color: #ffffff;
+        }
+
+        /* Dark mode send button (gönder butonu) */
+        [data-theme="dark"] .chat-send-btn {
+            background: #7c3aed;
+            color: white;
+        }
+
+        [data-theme="dark"] .chat-send-btn:hover {
+            background: #6d28d9;
+        }
+        /* Dark mode feature kartları (ATS, Roadmap, Planning) */
+        [data-theme="dark"] .feature-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #6d28d9 80%, #a78bfa 100%);
+            border: none;
+            color: #f8fafc;
+            box-shadow: 0 0 15px rgba(167, 139, 250, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .feature-card:hover {
+            box-shadow: 0 0 25px rgba(167, 139, 250, 0.9);
+            transform: translateY(-4px) scale(1.03);
+        }
+
+        /* Dark mode icon kutuları */
+        [data-theme="dark"] .feature-icon {
+            background: linear-gradient(135deg, #6d28d9 0%, #1e1b4b 100%);
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(109, 40, 217, 0.8);
+        }
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles - FIXED LOGIC */
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            transition: width 0.3s ease;
+            position: relative;
+            z-index: 100;
+        }
+
+        /* Collapsed state: only icons visible */
+        .sidebar.collapsed {
+            width: 70px !important;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .sidebar.collapsed .sidebar-header {
+            padding: 20px 10px;
+        }
+
+        .app-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 20px;
+            color: white;
+        }
+
+        .app-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-color);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Hide title when collapsed */
+        .sidebar.collapsed .app-title {
+            opacity: 0;
+            display: none;
+        }
+
+        .sidebar-nav {
+            padding: 20px 0;
+            padding-bottom: 80px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--sidebar-hover);
+            color: var(--primary-color);
+        }
+
+        .nav-item.active {
+            border-right: 3px solid var(--primary-color);
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Collapsed state adjustments */
+        .sidebar.collapsed .nav-item {
+            padding: 12px 25px;
+            justify-content: center;
+        }
+
+        .sidebar.collapsed .nav-icon {
+            margin-right: 0;
+        }
+
+        .nav-text {
+            transition: opacity 0.3s ease;
+        }
+
+        /* Hide text when collapsed */
+        .sidebar.collapsed .nav-text {
+            opacity: 0;
+            display: none;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .user-profile {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--sidebar-hover);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .sidebar.collapsed .user-avatar {
+            margin-right: 0;
+        }
+
+        .user-info {
+            flex: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Hide user info when collapsed */
+        .sidebar.collapsed .user-info {
+            opacity: 0;
+            display: none;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Toggle Button */
+        .sidebar-toggle {
+            position: absolute;
+            top: 25px;
+            right: -15px;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 101;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.collapsed .sidebar-toggle {
+            transform: rotate(180deg);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            background: white;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            padding: 30px 40px;
+            border-bottom: 1px solid var(--border-color);
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .welcome-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .welcome-description {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-color);
+            border-radius: 12px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-description {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .page-content.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* File Upload Section */
+        .upload-section {
+            background: white;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .upload-section:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.02);
+        }
+
+        .upload-section.dragover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-color);
+            border-radius: 12px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .upload-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .upload-description {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            background: #d1d5db;
+            color: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Form Styles */
+        .form-section {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+
+        .form-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Results Section */
+        .results-section {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .result-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 16px;
+            color: white;
+        }
+
+        .result-icon.success { background: var(--success-color); }
+        .result-icon.warning { background: var(--warning-color); }
+        .result-icon.danger { background: var(--danger-color); }
+
+        .result-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .result-content {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .result-content ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .result-content li {
+            margin: 5px 0;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .score-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .score-info {
+            flex: 1;
+        }
+
+        .score-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .score-description {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 1s ease;
+        }
+
+        /* Real-time Status */
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 10px 16px;
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #0c4a6e;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            max-width: 900px;
+            margin: 0 auto;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 80%;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .message.user-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.ai-message {
+            align-self: flex-start;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .ai-message .message-avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .user-message .message-avatar {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .message-content {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+
+        .user-message .message-content {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .ai-message .message-content {
+            background: white;
+            color: var(--dark-color);
+        }
+
+        .message-content p {
+            margin: 0 0 12px 0;
+        }
+
+        .message-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .message-content ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+
+        .message-content li {
+            margin: 4px 0;
+        }
+
+        .user-message .message-content ul li {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: var(--text-muted);
+            align-self: flex-end;
+            margin: 4px 8px;
+            white-space: nowrap;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 80px;
+            align-self: flex-start;
+        }
+
+        .typing-dots {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .chat-send-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Settings Page */
+        .settings-section {
+            margin-bottom: 30px;
+        }
+
+        .settings-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-info h4 {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .settings-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 280px;
+            }
+            
+            .sidebar.collapsed {
+                width: 70px;
+            }
+            
+            .feature-cards {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .welcome-section, .page-content {
+                padding: 20px;
+            }
+        }
+
+        /* Loading and Status */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid var(--border-color);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--success-color);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: var(--danger-color);
+        }
+
+        /* Switch/Toggle styles */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        .sidebar-toggle svg {
+            pointer-events: auto;
+        }
+
+    </style>
+    
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-toggle" id="sidebarToggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </div>
+            
+            <div class="sidebar-header">
+                <div class="app-logo">🚀</div>
+                <div class="app-title">CV Career Coach</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="home">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M8 17l4 4 4-4M12 12v9"/>
+                        <path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"/>
+                    </svg>
+                    <span class="nav-text">Chat With AI</span>
+                </button>
+                
+                <button class="nav-item" data-page="ats-checker">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M9 12l2 2 4-4"/>
+                        <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"/>
+                        <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"/>
+                    </svg>
+                    <span class="nav-text">ATS Checker</span>
+                </button>
+                
+                <button class="nav-item" data-page="career-planning">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6"/>
+                        <path d="m4.93 4.93 4.24 4.24m5.66 5.66 4.24 4.24"/>
+                        <path d="M1 12h6m6 0h6"/>
+                        <path d="m4.93 19.07 4.24-4.24m5.66-5.66 4.24-4.24"/>
+                    </svg>
+                    <span class="nav-text">Career Planning</span>
+                </button>
+                
+                <button class="nav-item" data-page="roadmap">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                        <line x1="9" y1="9" x2="9.01" y2="9"/>
+                        <line x1="15" y1="9" x2="15.01" y2="9"/>
+                    </svg>
+                    <span class="nav-text">Create Road Map</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="nav-item" data-page="feedback">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                    </svg>
+                    <span class="nav-text">Feedback</span>
+                </button>
+                
+                <button class="nav-item" data-page="settings">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                    </svg>
+                    <span class="nav-text">Settings</span>
+                </button>
+                
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">M</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName"> Gul Akkoca</div>
+                        <div class="user-email">hey@agency.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Page -->
+            <div class="page-content active" id="home">
+                <div class="welcome-section">
+                    <div class="welcome-avatar">🤖</div>
+                    <h1 class="welcome-title" id="welcomeTitle">Welcome, Gül</h1>
+                    <p class="welcome-subtitle">Start by scripting a task, and let the chat take over.</p>
+                    <p class="welcome-description">Not sure where to start?</p>
+                </div>
+                
+                <div class="feature-cards">
+                    <div class="feature-card" data-page="ats-checker">
+                        <div class="feature-icon">📝</div>
+                        <h3 class="feature-title">ATS Checker</h3>
+                        <p class="feature-description">Craft compelling text for ads and emails.</p>
+                    </div>
+                    
+                    <div class="feature-card" data-page="career-planning">
+                        <div class="feature-icon">📊</div>
+                        <h3 class="feature-title">Career Planning</h3>
+                        <p class="feature-description">Design custom visuals with AI.</p>
+                    </div>
+                    
+                    <div class="feature-card" data-page="roadmap">
+                        <div class="feature-icon">🚀</div>
+                        <h3 class="feature-title">Create Road Map</h3>
+                        <p class="feature-description">Quickly gather and summarize info.</p>
+                    </div>
+                </div>
+                
+                <!-- Chat Interface -->
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+
+                    </div>
+                    
+                    <div class="chat-input-area">
+                        <div class="chat-input-group">
+                            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message here...">
+                            <button class="chat-send-btn" id="chatSendBtn" title="Send message" aria-label="Send message">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                    <line x1="22" y1="2" x2="11" y2="13"/>
+                                    <polygon points="22,2 15,22 11,13 2,9 22,2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <!-- ATS Checker Page -->
+            <div class="page-content" id="ats-checker">
+                <div class="content-header">
+                    <h1 class="page-title">ATS Checker</h1>
+                    <p class="page-subtitle">Analyze your CV for ATS compatibility and get optimization recommendations</p>
+                </div>
+                
+                <div class="upload-section" id="fileUpload">
+                    <div class="upload-icon">📄</div>
+                    <h3 class="upload-title">Upload Your CV</h3>
+                    <p class="upload-description">Drop your CV here or click to browse<br>Supported formats: PDF, DOCX, TXT</p>
+                    <input type="file" id="fileInput" class="file-input" accept=".pdf,.docx,.txt">
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Choose File
+                    </button>
+                </div>
+                
+                <div class="loading" id="uploadLoading">
+                    <div class="spinner"></div>
+                    <p>Processing your CV...</p>
+                </div>
+
+                <div class="alert alert-success" id="uploadSuccess">
+                    <strong>Success!</strong> Your CV has been uploaded and processed successfully.
+                </div>
+
+                <div class="alert alert-error" id="uploadError">
+                    <strong>Error!</strong> <span id="errorMessage"></span>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="form-title">Analysis Options</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="experienceLevel">Experience Level</label>
+                        <select class="form-control" id="experienceLevel">
+                            <option value="">Select Experience Level</option>
+                            <option value="entry">Entry Level</option>
+                            <option value="mid">Mid Level</option>
+                            <option value="senior">Senior Level</option>
+                            <option value="executive">Executive Level</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="targetRole">Target Role (Optional)</label>
+                        <input type="text" class="form-control" id="targetRole" placeholder="e.g., Senior Software Engineer">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="jobDescription">Job Description (For ATS Analysis)</label>
+                        <textarea class="form-control" id="jobDescription" rows="4" placeholder="Paste the job description here for ATS compatibility check..."></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="atsAnalysisBtn" disabled>
+                        <span class="btn-text">Analyze CV</span>
+                        <div class="btn-spinner" style="display: none;">
+                            <div class="spinner" style="width: 16px; height: 16px; margin: 0;"></div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Real-time Analysis Results -->
+                <div class="results-section" id="atsResults">
+                    <div class="status-indicator" id="analysisStatus">
+                        <div class="status-dot"></div>
+                        <span>Analyzing CV for ATS compatibility...</span>
+                    </div>
+
+                    <div class="score-display">
+                        <div class="score-circle" id="atsScore" style="background: var(--success-color);">85</div>
+                        <div class="score-info">
+                            <div class="score-label">ATS Compatibility Score</div>
+                            <div class="score-description">Your CV has good ATS compatibility with some areas for improvement</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="atsProgress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="result-icon success">✓</div>
+                            <h4 class="result-title">Strong Points</h4>
+                        </div>
+                        <div class="result-content">
+                            <ul>
+                                <li>Clean, professional formatting detected</li>
+                                <li>Relevant keywords found for target role</li>
+                                <li>Standard section headers used</li>
+                                <li>Contact information properly formatted</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="result-icon warning">⚠</div>
+                            <h4 class="result-title">Areas for Improvement</h4>
+                        </div>
+                        <div class="result-content">
+                            <ul>
+                                <li>Consider adding more industry-specific keywords</li>
+                                <li>Skills section could be expanded with technical terms</li>
+                                <li>Some bullet points could be more quantified</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="result-icon danger">✕</div>
+                            <h4 class="result-title">Critical Issues</h4>
+                        </div>
+                        <div class="result-content">
+                            <ul>
+                                <li>Tables and complex formatting detected - may cause parsing issues</li>
+                                <li>Missing key sections: Certifications, Projects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Career Planning Page -->
+            <div class="page-content" id="career-planning">
+                <div class="content-header">
+                    <h1 class="page-title">Career Planning</h1>
+                    <p class="page-subtitle">Get personalized career development recommendations based on your CV</p>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="form-title">Career Planning Options</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="careerTimeHorizon">Time Horizon</label>
+                        <select class="form-control" id="careerTimeHorizon">
+                            <option value="">Select Timeframe</option>
+                            <option value="3_months">3 Months</option>
+                            <option value="1_year">1 Year</option>
+                            <option value="3_years">3 Years</option>
+                            <option value="5_years">5 Years</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="careerTargetRole">Target Role</label>
+                        <input type="text" class="form-control" id="careerTargetRole" placeholder="e.g., Senior Software Engineer">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="careerPlanBtn" disabled>
+                        <span class="btn-text">Create Career Plan</span>
+                        <div class="btn-spinner" style="display: none;">
+                            <div class="spinner" style="width: 16px; height: 16px; margin: 0;"></div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Roadmap Page - Bu kısmı Career Planning Page'den sonra ekle -->
+            <div class="page-content" id="roadmap">
+                <div class="content-header">
+                    <h1 class="page-title">Create Road Map</h1>
+                    <p class="page-subtitle">Generate a personalized learning roadmap for your career goals</p>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="form-title">Roadmap Configuration</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="roadmapDuration">Learning Duration</label>
+                        <select class="form-control" id="roadmapDuration">
+                            <option value="">Select Duration</option>
+                            <option value="3_months">3 Months</option>
+                            <option value="6_months">6 Months</option>
+                            <option value="1_year">1 Year</option>
+                            <option value="2_years">2 Years</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="roadmapGoal">Target Goal/Role</label>
+                        <input type="text" class="form-control" id="roadmapGoal" placeholder="e.g., Full Stack Developer">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="roadmapBtn" disabled>
+                        <span class="btn-text">Generate Roadmap</span>
+                        <div class="btn-spinner" style="display: none;">
+                            <div class="spinner" style="width: 16px; height: 16px; margin: 0;"></div>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="results-section" id="roadmapResults">
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span>Generating roadmap...</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Feedback Page -->
+            <div class="page-content" id="feedback">
+                <div class="content-header">
+                    <h1 class="page-title">Feedback</h1>
+                    <p class="page-subtitle">Help us improve your experience</p>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="form-title">Send Feedback</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="feedbackType">Feedback Type</label>
+                        <select class="form-control" id="feedbackType">
+                            <option value="">Select Type</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="improvement">Improvement</option>
+                            <option value="general">General Feedback</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="feedbackMessage">Message</label>
+                        <textarea class="form-control" id="feedbackMessage" rows="5" placeholder="Tell us about your experience..."></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="feedbackBtn">
+                        Send Feedback
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Settings Page -->
+            <div class="page-content" id="settings">
+                <div class="content-header">
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Manage your account and preferences</p>
+                </div>
+                
+                <div class="form-section">
+                    <div class="settings-section">
+                        <h3 class="settings-title">Profile Settings</h3>
+                        
+                        <div class="settings-item">
+                            <div class="settings-info">
+                                <h4>Display Name</h4>
+                                <p>Your name as it appears in the application</p>
+                            </div>
+                            <input type="text" class="form-control" id="displayNameInput" value="Gul Akkoca" style="width: 200px;">
+                        </div>
+                        
+                        <div class="settings-item">
+                            <div class="settings-info">
+                                <h4>Email Address</h4>
+                                <p>Your contact email for notifications</p>
+                            </div>
+                            <input type="email" class="form-control" id="emailInput" value="hey@agency.com" style="width: 200px;">
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3 class="settings-title">Preferences</h3>
+                        
+                        <div class="settings-item">
+                            <div class="settings-info">
+                                <h4>Email Notifications</h4>
+                                <p>Receive updates about your career progress</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="settings-item">
+                            <div class="settings-info">
+                                <h4>Dark Mode</h4>
+                                <p>Use dark theme for better night viewing</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_CONFIG = {
+            baseURL:'http://127.0.0.1:8000' ,
+             wsURL: 'ws://127.0.0.1:8000/ws', // Backend API URL
+            endpoints: {
+            uploadCV: '/upload-cv',                    // DÜZELTME
+            analyzeATS: '/analyze-cv',                 // DÜZELTME
+            generateCareerPlan: '/career-planning',    // DÜZELTME
+            generateRoadmap: '/create-roadmap',        // DÜZELTME
+            sendFeedback: '/feedback',                 // Bu endpoint main.py'de yok - eklemeli
+            chatMessage: '/chat'
+            },
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + (localStorage.getItem('authToken') || 'demo-token')
+            }
+        };
+
+        // WebSocket connection for real-time updates
+        let websocket = null;
+        let reconnectAttempts = 0;
+        let clientId = null; 
+        const maxReconnectAttempts = 5;
+
+        // User Profile Management
+        class UserProfileManager {
+            constructor() {
+                this.storageKey = 'cv_coach_user_profile';
+                this.loadProfile();
+            }
+
+            loadProfile() {
+                try {
+                    const stored = localStorage.getItem(this.storageKey);
+                    if (stored) {
+                        this.profile = JSON.parse(stored);
+                    } else {
+                        this.profile = this.getDefaultProfile();
+                        this.saveProfile();
+                    }
+                } catch (error) {
+                    console.error('Error loading profile:', error);
+                    this.profile = this.getDefaultProfile();
+                }
+                this.updateUI();
+            }
+
+            getDefaultProfile() {
+                return {
+                    displayName: 'Gul Akkoca',
+                    email: 'hey@agency.com',
+                    avatar: 'G',
+                    preferences: {
+                        emailNotifications: true,
+                        darkMode: false
+                    }
+                };
+            }
+
+            updateProfile(updates) {
+                this.profile = { ...this.profile, ...updates };
+                this.saveProfile();
+                this.updateUI();
+                const firstMessage = document.querySelector('.message.ai-message .message-content p');
+                if (firstMessage && firstMessage.textContent.includes('Hi ')) {
+                    const newName = this.profile.displayName.split(' ')[0];
+                    firstMessage.textContent = firstMessage.textContent.replace(/Hi \w+!/, `Hi ${newName}!`);
+                }
+            }
+            
+            saveProfile() {
+                try {
+                    localStorage.setItem(this.storageKey, JSON.stringify(this.profile));
+                } catch (error) {
+                    console.error('Error saving profile:', error);
+                }
+            }
+
+            updateUI() {
+                // Update sidebar
+                const userNameElement = document.getElementById('userName');
+                const userAvatarElement = document.getElementById('userAvatar');
+                const welcomeTitleElement = document.getElementById('welcomeTitle');
+
+                if (userNameElement) {
+                    userNameElement.textContent = this.profile.displayName;
+                }
+                
+                if (userAvatarElement) {
+                    userAvatarElement.textContent = this.profile.displayName.charAt(0).toUpperCase();
+                }
+                
+                if (welcomeTitleElement) {
+                    const firstName = this.profile.displayName.split(' ')[0];
+                    welcomeTitleElement.textContent = `Welcome, ${firstName}`;
+                }
+
+                // Update settings form
+                const displayNameInput = document.getElementById('displayNameInput');
+                const emailInput = document.getElementById('emailInput');
+                
+                if (displayNameInput) {
+                    displayNameInput.value = this.profile.displayName;
+                }
+                
+                if (emailInput) {
+                    emailInput.value = this.profile.email;
+                }
+            }
+
+            getProfile() {
+                return this.profile;
+            }
+        }
+
+        // Initialize user profile manager
+        let userProfileManager;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            userProfileManager = new UserProfileManager();
+            initializeApp();
+            //initializeWebSocket();
+            setTimeout(() => {
+                initializeWebSocket();
+            }, 500);
+        });
+
+        function initializeSettingsPage() {
+            const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+            const displayNameInput = document.getElementById('displayNameInput');
+            const emailInput = document.getElementById('emailInput');
+            
+            if (saveSettingsBtn) {
+                saveSettingsBtn.addEventListener('click', async function() {
+                    const originalText = this.textContent;
+                    
+                    // Show loading state
+                    this.textContent = 'Saving...';
+                    this.disabled = true;
+                    
+                    try {
+                        const newProfile = {
+                            displayName: displayNameInput.value.trim(),
+                            email: emailInput.value.trim()
+                        };
+                        
+                        // Basic validation
+                        if (!newProfile.displayName) {
+                            throw new Error('Display name cannot be empty');
+                        }
+                        
+                        if (!newProfile.email || !isValidEmail(newProfile.email)) {
+                            throw new Error('Please enter a valid email address');
+                        }
+                        
+                        // Update profile
+                        userProfileManager.updateProfile(newProfile);
+                        
+                        // Show success message
+                        showAlert('Settings saved successfully!', 'success');
+                        
+                        // If API is available, sync to backend
+                        await syncProfileToBackend(newProfile);
+                        
+                    } catch (error) {
+                        console.error('Settings save error:', error);
+                        showAlert(error.message, 'error');
+                    } finally {
+                        // Reset button
+                        this.textContent = originalText;
+                        this.disabled = false;
+                    }
+                });
+            }
+        }
+
+        async function syncProfileToBackend(profile) {
+            try {
+                const response = await fetch(API_CONFIG.baseURL + '/api/user/profile', {
+                    method: 'PUT',
+                    headers: API_CONFIG.headers,
+                    body: JSON.stringify(profile)
+                });
+
+                if (!response.ok) {
+                    console.warn('Failed to sync profile to backend:', response.status);
+                    // Don't throw error - local save was successful
+                }
+            } catch (error) {
+                console.warn('Backend sync failed:', error);
+                // Don't throw error - local save was successful
+            }
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        function initializeDarkMode() {
+    // Dark mode toggle'ı daha spesifik selector ile bul
+            const settingsToggles = document.querySelectorAll('.settings-item .switch input[type="checkbox"]');
+            const darkModeToggle = settingsToggles[1]; // İkinci toggle dark mode
+            
+            const prefersDark = localStorage.getItem('darkMode') === 'true';
+            
+            // Set initial state
+            if (prefersDark) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                if (darkModeToggle) darkModeToggle.checked = true;
+            }
+            
+            // Toggle functionality
+            if (darkModeToggle) {
+                darkModeToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('darkMode', 'true');
+                    } else {
+                        document.documentElement.removeAttribute('data-theme');
+                        localStorage.setItem('darkMode', 'false');
+                    }
+                });
+            }
+        }
+        function initializeApp() {
+            // Sidebar toggle functionality
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const navItems = document.querySelectorAll('.nav-item');
+            const featureCards = document.querySelectorAll('.feature-card');
+
+            // Toggle sidebar collapse (debug log ile)
+            if (sidebar && sidebarToggle) {
+                console.log('Sidebar ve toggle bulundu, event ekleniyor');
+                function toggleSidebarHandler(e) {
+                    console.log('Sidebar toggle butonuna tıklandı');
+                    sidebar.classList.toggle('collapsed');
+                    // Ekstra: style.width ile zorla
+                    if (sidebar.classList.contains('collapsed')) {
+                        sidebar.style.width = '70px';
+                    } else {
+                        sidebar.style.width = '280px';
+                    }
+                    e.stopPropagation();
+                }
+                sidebarToggle.addEventListener('click', toggleSidebarHandler);
+                const svg = sidebarToggle.querySelector('svg');
+                if (svg) {
+                    svg.addEventListener('click', toggleSidebarHandler);
+                }
+            } else {
+                console.error('Sidebar veya sidebarToggle bulunamadı!');
+            }
+
+            // Handle navigation
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (this.dataset.page) {
+                        navigateToPage(this.dataset.page);
+                        setActiveNavItem(this);
+                    }
+                });
+            });
+
+            // Handle feature card clicks
+            featureCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    if (this.dataset.page) {
+                        navigateToPage(this.dataset.page);
+                        setActiveNavItem(document.querySelector(`[data-page="${this.dataset.page}"]`));
+                    }
+                });
+            });
+
+            // File upload functionality
+            initializeFileUpload();
+            
+            // Form validations
+            initializeFormValidations();
+            
+            // Chat system
+            initializeChatSystem();
+
+            // API integrations
+            initializeAPIIntegrations();
+
+            // Settings page functionality
+            initializeSettingsPage();
+            initializeDarkMode()
+        }
+        function initializeWebSocket() {
+            // Generate unique client ID
+            if (!clientId) {
+                clientId = 'client_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+            }
+            
+            try {
+                websocket = new WebSocket(`${API_CONFIG.wsURL}/${clientId}`);
+                
+                websocket.onopen = function(event) {
+                    console.log('🚀 WebSocket connected successfully!');
+                    reconnectAttempts = 0;
+                    updateConnectionStatus('connected');
+                    
+                    // Send ping to test connection
+                    if (websocket.readyState === WebSocket.OPEN) {
+                    websocket.send(JSON.stringify({
+                        type: 'ping',
+                        timestamp: Date.now()
+                    }));
+                }
+                };
+
+                websocket.onmessage = function(event) {
+                    const data = JSON.parse(event.data);
+                    console.log('📨 WebSocket message received:', data);
+                    handleWebSocketMessage(data);
+                };
+
+                websocket.onclose = function(event) {
+                    console.log('🔌 WebSocket connection closed');
+                    updateConnectionStatus('disconnected');
+                    
+                    if (reconnectAttempts < maxReconnectAttempts) {
+                        setTimeout(() => {
+                            reconnectAttempts++;
+                            console.log(`🔄 Reconnect attempt ${reconnectAttempts}/${maxReconnectAttempts}`);
+                            initializeWebSocket();
+                        }, 2000 * reconnectAttempts);
+                    } else {
+                        updateConnectionStatus('failed');
+                    }
+                };
+
+                websocket.onerror = function(error) {
+                    console.error('❌ WebSocket error:', error);
+                    updateConnectionStatus('error');
+                };
+                
+            } catch (error) {
+                console.error('❌ WebSocket initialization error:', error);
+                updateConnectionStatus('error');
+            }
+        }
+
+        
+        function handleWebSocketMessage(data) {
+            const { type, message, progress, results } = data;
+            
+            switch(type) {
+                case 'connection_established':
+                    showNotification('Connected to AI Coach', 'success');
+                    break;
+                    
+                case 'pong':
+                    console.log('🏓 Pong received - connection healthy');
+                    break;
+                    
+                case 'ai_typing':
+                    showTypingIndicator();
+                    break;
+                    
+                case 'chat_response':
+                    hideTypingIndicator();
+                    addChatMessage(message, 'ai');
+                    break;
+                    
+                case 'ats_analysis_progress':
+                    updateATSAnalysisProgress(data);
+                    break;
+                    
+                case 'ats_analysis_complete':
+                    hideAnalysisProgress();
+                    displayATSResults(results);
+                    break;
+                    
+                case 'career_planning_progress':
+                    updateCareerPlanProgress(data);
+                    break;
+                    
+                case 'career_planning_complete':
+                    hideAnalysisProgress();
+                    displayCareerPlanResults(results);
+                    break;
+                    
+                case 'roadmap_progress':
+                    updateRoadmapProgress(data);
+                    break;
+                    
+                case 'roadmap_complete':
+                    hideAnalysisProgress();
+                    displayRoadmapResults(results);
+                    break;
+                    
+                case 'error':
+                    showNotification(message, 'error');
+                    hideAnalysisProgress();
+                    break;
+                    
+                default:
+                    console.log('🤷‍♂️ Unknown message type:', type);
+            }
+        }
+
+        // API Integration Functions
+        function initializeAPIIntegrations() {
+            // ATS Analysis Integration
+            const atsAnalysisBtn = document.getElementById('atsAnalysisBtn');
+            if (atsAnalysisBtn) {
+                atsAnalysisBtn.addEventListener('click', performATSAnalysis);
+            }
+
+            // Career Planning Integration
+            const careerPlanBtn = document.getElementById('careerPlanBtn');
+            if (careerPlanBtn) {
+                careerPlanBtn.addEventListener('click', generateCareerPlan);
+            }
+
+            // Roadmap Generation Integration
+            const roadmapBtn = document.getElementById('roadmapBtn');
+            if (roadmapBtn) {
+                roadmapBtn.addEventListener('click', generateRoadmap);
+            }
+
+            // Feedback Integration
+            const feedbackBtn = document.getElementById('feedbackBtn');
+            if (feedbackBtn) {
+                feedbackBtn.addEventListener('click', sendFeedback);
+            }
+        }
+        function hideAnalysisProgress() {
+            const sections = ['atsResults', 'careerResults', 'roadmapResults'];
+            
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const statusIndicator = section.querySelector('.status-indicator');
+                    if (statusIndicator) {
+                        statusIndicator.style.display = 'none';
+                    }
+                }
+            });
+        }
+        async function performATSAnalysis() {
+            const btn = document.getElementById('atsAnalysisBtn');
+            const btnText = btn.querySelector('.btn-text');
+            const btnSpinner = btn.querySelector('.btn-spinner');
+            const resultsSection = document.getElementById('atsResults');
+            
+            // Show loading state
+            btnText.style.display = 'none';
+            btnSpinner.style.display = 'inline-block';
+            btn.disabled = true;
+            try {
+        // Show results section immediately
+                resultsSection.classList.add('show');
+                showAnalysisProgress('Starting ATS analysis...');
+
+                if (websocket && websocket.readyState === WebSocket.OPEN) {
+                    // Use WebSocket for real-time updates
+                    websocket.send(JSON.stringify({
+                        type: 'start_analysis',
+                        analysis_type: 'ats_analysis',
+                        data: {
+                            experience_level: document.getElementById('experienceLevel').value,
+                            target_role: document.getElementById('targetRole').value,
+                            job_description: document.getElementById('jobDescription').value
+                        }
+                    }));
+                } else {
+                    // Fallback to HTTP API
+                    await fallbackHTTPAnalysis('ats');
+                }
+
+            } catch (error) {
+                console.error('ATS Analysis Error:', error);
+                showAlert('Error during ATS analysis: ' + error.message, 'error');
+            } finally {
+                // Reset button state
+                btnText.style.display = 'inline';
+                btnSpinner.style.display = 'none';
+                btn.disabled = false;
+            }
+        }
+
+        async function generateCareerPlan() {
+            const btn = document.getElementById('careerPlanBtn');
+            if (!btn) {
+                console.error('Career Plan button not found');
+                return;
+            }
+
+            // Create or get the button text and spinner elements
+            let btnText = btn.querySelector('.btn-text');
+            let btnSpinner = btn.querySelector('.btn-spinner');
+            
+            // If elements don't exist, create them
+            if (!btnText) {
+                btnText = document.createElement('span');
+                btnText.className = 'btn-text';
+                btnText.textContent = btn.textContent;
+                btn.textContent = '';
+                btn.appendChild(btnText);
+            }
+            
+            if (!btnSpinner) {
+                btnSpinner = document.createElement('div');
+                btnSpinner.className = 'btn-spinner';
+                btnSpinner.innerHTML = '<div class="spinner"></div>';
+                btn.appendChild(btnSpinner);
+            }
+            
+            // Show loading state
+            btnText.style.display = 'none';
+            btnSpinner.style.display = 'inline-block';
+            btn.disabled = true;
+
+           try {
+                let resultsSection = document.getElementById('careerResults');
+                
+                // If results section doesn't exist, create it
+                if (!resultsSection) {
+                    resultsSection = document.createElement('div');
+                    resultsSection.id = 'careerResults';
+                    resultsSection.className = 'results-section';
+                    resultsSection.innerHTML = `
+                        <div class="status-indicator">
+                            <div class="status-dot"></div>
+                            <span>Generating career plan...</span>
+                        </div>
+                    `;
+                    btn.parentElement.appendChild(resultsSection);
+                }
+
+                resultsSection.classList.add('show');
+                showAnalysisProgress('Starting career planning...');
+
+                if (websocket && websocket.readyState === WebSocket.OPEN) {
+                    websocket.send(JSON.stringify({
+                        type: 'start_analysis',
+                        analysis_type: 'career_planning',
+                        data: {
+                            time_horizon: document.getElementById('careerTimeHorizon').value,
+                            target_role: document.getElementById('careerTargetRole').value
+                        }
+                    }));
+                } else {
+                    await fallbackHTTPAnalysis('career');
+                }
+            } catch (error) {
+                console.error('Career Planning Error:', error);
+                showAlert('Error during career plan generation: ' + error.message, 'error');
+            } finally {
+                // Reset button state
+                btnText.style.display = 'inline';
+                btnSpinner.style.display = 'none';
+                btn.disabled = false;
+            }
+        }
+
+        async function generateRoadmap() {
+            const btn = document.getElementById('roadmapBtn');
+            const btnText = btn.querySelector('.btn-text');
+            const btnSpinner = btn.querySelector('.btn-spinner');
+            const resultsSection = document.getElementById('roadmapResults');
+            
+            // Show loading state
+            btnText.style.display = 'none';
+            btnSpinner.style.display = 'inline-block';
+            btn.disabled = true;
+
+            try {
+                resultsSection.classList.add('show');
+                showAnalysisProgress('Starting roadmap generation...');
+
+                if (websocket && websocket.readyState === WebSocket.OPEN) {
+                    websocket.send(JSON.stringify({
+                        type: 'start_analysis', 
+                        analysis_type: 'roadmap',
+                        data: {
+                            time_horizon: document.getElementById('roadmapDuration').value,
+                            target_role: document.getElementById('roadmapGoal').value
+                        }
+                    }));
+                } else {
+                    await fallbackHTTPAnalysis('roadmap');
+                }
+
+            } catch (error) {
+                console.error('Roadmap Generation Error:', error);
+                showAlert('Error during roadmap generation: ' + error.message, 'error');
+            } finally {
+                // Reset button state
+                btnText.style.display = 'inline';
+                btnSpinner.style.display = 'none';
+                btn.disabled = false;
+            }
+        }
+
+        async function sendFeedback() {
+            const btn = document.getElementById('feedbackBtn');
+            const originalText = btn.textContent;
+            
+            // Show loading state
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            try {
+                const formData = {
+                    type: document.getElementById('feedbackType').value,
+                    message: document.getElementById('feedbackMessage').value,
+                    timestamp: new Date().toISOString()
+                };
+
+                const response = await fetch(API_CONFIG.baseURL + API_CONFIG.endpoints.sendFeedback, {
+                    method: 'POST',
+                    headers: API_CONFIG.headers,
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                showAlert('Feedback submitted successfully! Thank you for helping us improve.', 'success');
+                
+                // Clear form
+                document.getElementById('feedbackType').value = '';
+                document.getElementById('feedbackMessage').value = '';
+
+            } catch (error) {
+                console.error('Feedback Error:', error);
+                showAlert('Error sending feedback: ' + error.message, 'error');
+            } finally {
+                // Reset button state
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+       
+        // Real-time progress update functions
+        function updateATSAnalysisProgress(data) {
+            const statusIndicator = document.querySelector('#atsResults .status-indicator span');
+            if (statusIndicator) {
+                statusIndicator.textContent = data.message;
+            }
+            
+            if (data.progress) {
+                const progressFill = document.getElementById('atsProgress');
+                if (progressFill) {
+                    progressFill.style.width = data.progress + '%';
+                }
+            }
+        }
+
+        function displayATSResults(results) {
+            const statusIndicator = document.querySelector('#atsResults .status-indicator');
+            const scoreCircle = document.getElementById('atsScore');
+            const progressFill = document.getElementById('atsProgress');
+            
+            // Hide status indicator
+            if (statusIndicator) {
+                statusIndicator.style.display = 'none';
+            }
+            
+            // Update score
+            if (scoreCircle && results.score) {
+                scoreCircle.textContent = results.score;
+                scoreCircle.style.background = getScoreColor(results.score);
+            }
+            
+            // Update progress bar
+            if (progressFill && results.score) {
+                progressFill.style.width = results.score + '%';
+                progressFill.style.background = getScoreColor(results.score);
+            }
+            // Fill cards with backend structured reasons
+            const container = document.getElementById('atsResults');
+            if (container) {
+                const cards = container.querySelectorAll('.result-card');
+                const strongCard = cards[0];
+                const improveCard = cards[1];
+                const criticalCard = cards[2];
+
+                // Derive simple strengths when few/no issues
+                const strengths = [];
+                if ((results.format_recommendations || []).length === 0) strengths.push('Clean formatting detected');
+                if ((results.content_recommendations || []).length === 0) strengths.push('No critical content issues detected');
+                if ((results.missing_keywords || []).length === 0) strengths.push('Required keywords present');
+                if (results.score >= 80) strengths.push('High ATS compatibility score');
+                if (strongCard) {
+                    const ul = strongCard.querySelector('.result-content ul');
+                    if (ul) {
+                        ul.innerHTML = strengths.length ? strengths.map(s => `<li>${escapeHtml(s)}</li>`).join('') : '<li>Analysis complete. See details below.</li>';
+                    }
+                }
+
+                if (improveCard) {
+                    const ul = improveCard.querySelector('.result-content ul');
+                    const items = (results.format_recommendations || []);
+                    if (ul) {
+                        ul.innerHTML = items.length ? items.map(s => `<li>${escapeHtml(s)}</li>`).join('') : '<li>No format issues found.</li>';
+                    }
+                }
+
+                if (criticalCard) {
+                    const ul = criticalCard.querySelector('.result-content ul');
+                    const critical = (results.content_recommendations || []).slice();
+                    if ((results.missing_keywords || []).length) {
+                        critical.unshift('Missing keywords: ' + results.missing_keywords.map(k => escapeHtml(k)).join(', '));
+                    }
+                    if (ul) {
+                        ul.innerHTML = critical.length ? critical.map(s => `<li>${typeof s === 'string' ? s : escapeHtml(String(s))}</li>`).join('') : '<li>No critical issues detected.</li>';
+                    }
+                }
+            }
+        }
+
+        function updateCareerPlanProgress(data) {
+            const statusIndicator = document.querySelector('#careerResults .status-indicator span');
+            if (statusIndicator) {
+                statusIndicator.textContent = data.message;
+            }
+        }
+
+        function displayCareerPlanResults(results) {
+            const statusIndicator = document.querySelector('#careerResults .status-indicator');
+            
+            // Hide status indicator
+            if (statusIndicator) {
+                statusIndicator.style.display = 'none';
+            }
+            
+            // Fill dynamic content with backend data
+            const container = document.getElementById('careerResults');
+            if (container) {
+                // Primary card
+                const existingCards = container.querySelectorAll('.result-card');
+                existingCards.forEach(card => card.remove());
+                
+                // Backend'den gelen sonucu göster
+                const resultCard = document.createElement('div');
+                resultCard.className = 'result-card';
+                resultCard.innerHTML = `
+                    <div class="result-header">
+                        <div class="result-icon success">🎯</div>
+                        <h4 class="result-title">Career Plan</h4>
+                    </div>
+                    <div class="result-content">
+                        ${renderMarkdown(results.career_path || 'Plan oluşturuluyor...')}
+                    </div>
+                `;
+                container.appendChild(resultCard);
+            }
+        }
+
+        function updateRoadmapProgress(data) {
+            const statusIndicator = document.querySelector('#roadmapResults .status-indicator span');
+            if (statusIndicator) {
+                statusIndicator.textContent = data.message;
+            }
+        }
+
+        function displayRoadmapResults(results) {
+            const statusIndicator = document.querySelector('#roadmapResults .status-indicator');
+            
+            // Hide status indicator
+            if (statusIndicator) {
+                statusIndicator.style.display = 'none';
+            }
+            
+            // Fill dynamic content with backend data
+            const container = document.getElementById('roadmapResults');
+            if (container) {
+                const existingCards = container.querySelectorAll('.result-card');
+                existingCards.forEach(card => card.remove());
+                
+                // Backend'den gelen sonucu göster
+                const resultCard = document.createElement('div');
+                resultCard.className = 'result-card';
+                resultCard.innerHTML = `
+                    <div class="result-header">
+                        <div class="result-icon success">🗺️</div>
+                        <h4 class="result-title">${results.roadmap_title || 'Learning Roadmap'}</h4>
+                    </div>
+                    <div class="result-content">
+                        ${renderMarkdown(results.roadmap_content || 'Roadmap oluşturuluyor...')}
+                    </div>
+                `;
+                container.appendChild(resultCard);
+            }
+        }
+        function updateResultCards(sectionId, results) {
+            const section = document.getElementById(sectionId);
+            if (!section || !results.cards) return;
+            
+            const resultCards = section.querySelectorAll('.result-card');
+            
+            results.cards.forEach((cardData, index) => {
+                if (resultCards[index]) {
+                    const card = resultCards[index];
+                    const title = card.querySelector('.result-title');
+                    const content = card.querySelector('.result-content');
+                    const icon = card.querySelector('.result-icon');
+                    
+                    if (title) title.textContent = cardData.title;
+                    if (content) content.innerHTML = cardData.content;
+                    if (icon && cardData.iconType) {
+                        icon.className = `result-icon ${cardData.iconType}`;
+                    }
+                }
+            });
+        }
+
+        // HTTP fallback for analyses when WebSocket is unavailable
+        async function fallbackHTTPAnalysis(kind) {
+            try {
+                if (kind === 'ats') {
+                    const payload = {
+                        analysis_type: 'ats_check',
+                        job_description: document.getElementById('jobDescription').value,
+                        experience_level: document.getElementById('experienceLevel').value,
+                        target_role: document.getElementById('targetRole').value
+                    };
+                    const res = await fetch(API_CONFIG.baseURL + API_CONFIG.endpoints.analyzeATS, {
+                        method: 'POST',
+                        headers: API_CONFIG.headers,
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error('ATS HTTP error: ' + res.status);
+                    const data = await res.json();
+                    displayATSResults({
+                        score: data.ats_score,
+                        analysis: data.analysis_summary,
+                        missing_keywords: data.missing_keywords,
+                        format_recommendations: data.format_recommendations,
+                        content_recommendations: data.content_recommendations,
+                        cards: []
+                    });
+                    return;
+                }
+
+                if (kind === 'career') {
+                    const payload = {
+                        analysis_type: 'career_planning',
+                        time_horizon: document.getElementById('careerTimeHorizon').value,
+                        target_role: document.getElementById('careerTargetRole').value
+                    };
+                    const res = await fetch(API_CONFIG.baseURL + API_CONFIG.endpoints.generateCareerPlan, {
+                        method: 'POST',
+                        headers: API_CONFIG.headers,
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error('Career HTTP error: ' + res.status);
+                    const data = await res.json();
+                    displayCareerPlanResults({
+                        cards: [{ title: 'Career Plan', content: `<p>${escapeHtml(data.career_path)}</p>` }]
+                    });
+                    return;
+                }
+
+                if (kind === 'roadmap') {
+                    const payload = {
+                        analysis_type: 'roadmap',
+                        time_horizon: document.getElementById('roadmapDuration').value,
+                        target_role: document.getElementById('roadmapGoal').value
+                    };
+                    const res = await fetch(API_CONFIG.baseURL + API_CONFIG.endpoints.generateRoadmap, {
+                        method: 'POST',
+                        headers: API_CONFIG.headers,
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error('Roadmap HTTP error: ' + res.status);
+                    const data = await res.json();
+                    displayRoadmapResults({
+                        cards: [{ title: data.roadmap_title, content: `<p>Duration: ${escapeHtml(data.total_duration)}</p>` }]
+                    });
+                    return;
+                }
+            } catch (error) {
+                showAlert('Fallback error: ' + error.message, 'error');
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Minimal markdown renderer for headings, lists, bold/italic, line breaks
+        function renderMarkdown(md) {
+            let html = escapeHtml(md || '');
+            // Headings ###, ##, # (normalize to h3 for visual consistency)
+            html = html.replace(/^###\s+(.*)$/gm, '<h3>$1</h3>');
+            html = html.replace(/^##\s+(.*)$/gm, '<h3>$1</h3>');
+            html = html.replace(/^#\s+(.*)$/gm, '<h3>$1</h3>');
+            // Bold **text** and Italic *text*
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+            // Bullet lists starting with - or * (multi-line blocks)
+            html = html.replace(/^(\s*[-*]\s.+(?:\n\s*[-*]\s.+)*)/gm, function(block){
+                const items = block.split(/\n/).map(l => l.replace(/^\s*[-*]\s+/, ''));
+                return '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+            });
+            // Numbered lists 1. 2. ...
+            html = html.replace(/^(\s*\d+\.\s.+(?:\n\s*\d+\.\s.+)*)/gm, function(block){
+                const items = block.split(/\n/).map(l => l.replace(/^\s*\d+\.\s+/, ''));
+                return '<ol>' + items.map(i => '<li>' + i + '</li>').join('') + '</ol>';
+            });
+            // Paragraphs from double newlines
+            html = html.replace(/\n{2,}/g, '</p><p>');
+            html = '<p>' + html + '</p>';
+            return html;
+        }
+
+        // Normalize model output to a clean hierarchy (ensure headings on new lines, lists line-by-line)
+        function normalizeMarkdownStructure(text) {
+            if (!text) return '';
+            let t = text;
+            // Ensure headings start on a new line
+            t = t.replace(/\s*#{3}\s*/g, '\n\n### ');
+            t = t.replace(/\s*#{2}\s*/g, '\n\n## ');
+            t = t.replace(/\s*#\s*/g, '\n\n# ');
+            // Ensure bullets are on separate lines
+            t = t.replace(/\s*[-*]\s+/g, '\n- ');
+            // Ensure numbered items are on separate lines
+            t = t.replace(/\s*(\d+)\.\s+/g, function(_, n){ return `\n${n}. `; });
+            // Collapse excessive spaces around emojis and punctuation
+            t = t.replace(/\s{2,}/g, ' ');
+            // Trim and ensure final newline for renderer paragraph wrapping
+            t = t.trim();
+            return t;
+        }
+
+        function getScoreColor(score) {
+            if (score >= 80) return 'var(--success-color)';
+            if (score >= 60) return 'var(--warning-color)';
+            return 'var(--danger-color)';
+        }
+
+        function showAlert(message, type) {
+            // Create alert element if it doesn't exist
+            let alert = document.querySelector('.alert-' + type);
+            if (!alert) {
+                alert = document.createElement('div');
+                alert.className = `alert alert-${type}`;
+                alert.innerHTML = `<strong>${type === 'error' ? 'Error!' : 'Success!'}</strong> <span class="alert-message"></span>`;
+                
+                // Insert after the first form section
+                const firstFormSection = document.querySelector('.form-section');
+                if (firstFormSection) {
+                    firstFormSection.parentNode.insertBefore(alert, firstFormSection.nextSibling);
+                }
+            }
+            
+            const messageSpan = alert.querySelector('.alert-message') || alert;
+            messageSpan.textContent = message;
+            alert.classList.add('show');
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 5000);
+        }
+
+        // Chat system with API integration
+        async function sendChatMessage(message) {
+            try {
+                if (websocket && websocket.readyState === WebSocket.OPEN) {
+                    // Send via WebSocket for real-time response
+                    websocket.send(JSON.stringify({
+                        type: 'chat_message',
+                        message: message
+                    }));
+                } else {
+                    // Fallback to HTTP
+                    showTypingIndicator();
+                    
+                    const response = await fetch(API_CONFIG.baseURL + API_CONFIG.endpoints.chatMessage, {
+                        method: 'POST',
+                        headers: API_CONFIG.headers,
+                        body: JSON.stringify({
+                            analysis_type: 'general_chat',
+                            question: message
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    hideTypingIndicator();
+                    addChatMessage(result.answer, 'ai');
+                }
+
+            } catch (error) {
+                console.error('Chat Error:', error);
+                hideTypingIndicator();
+                addChatMessage('Sorry, I encountered an error. Please try again.', 'ai');
+            }
+        }
+
+        function getCurrentPage() {
+            const activePage = document.querySelector('.page-content.active');
+            return activePage ? activePage.id : 'home';
+        }
+
+        // Global variable to store uploaded file data
+        let uploadedFileData = null;
+
+        function navigateToPage(pageId) {
+            console.log('Navigating to page:', pageId);
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                console.log('Page:', page.id, 'visibility before:', page.classList.contains('active'));
+                page.classList.remove('active');
+                page.style.display = 'none';
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                console.log('Target page found:', pageId);
+                targetPage.classList.add('active');
+                targetPage.style.display = 'block';
+            } else {
+                console.error('Target page not found:', pageId);
+            }
+        }
+
+        function setActiveNavItem(item) {
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(navItem => {
+                navItem.classList.remove('active');
+            });
+            
+            // Add active class to clicked item
+            item.classList.add('active');
+        }
+
+        async function initializeFileUpload() {
+            const fileUpload = document.getElementById('fileUpload');
+            const fileInput = document.getElementById('fileInput');
+            const uploadLoading = document.getElementById('uploadLoading');
+            const uploadSuccess = document.getElementById('uploadSuccess');
+            const uploadError = document.getElementById('uploadError');
+            const atsAnalysisBtn = document.getElementById('atsAnalysisBtn');
+
+            // Drag and drop functionality
+            fileUpload.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+
+            fileUpload.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+
+            fileUpload.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileUpload(files[0]);
+                }
+            });
+
+            // File input change
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    handleFileUpload(e.target.files[0]);
+                }
+            });
+
+            async function handleFileUpload(file) {
+                // Validate file type
+                const validTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+                if (!validTypes.includes(file.type)) {
+                    showError('Please upload a PDF, DOCX, or TXT file.');
+                    return;
+                }
+
+                // Show loading
+                hideAlerts();
+                uploadLoading.style.display = 'block';
+
+                try {
+                    const formData = new FormData();
+                    formData.append("file", file);
+
+                    const response = await fetch(API_CONFIG.baseURL + API_CONFIG.endpoints.uploadCV, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': API_CONFIG.headers.Authorization
+                        },
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Upload failed: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    uploadedFileData = {
+                        ready: !!result.ready_for_analysis,
+                        file_type: result.file_type,
+                        text_length: result.text_length
+                    };
+
+                    uploadLoading.style.display = 'none';
+                    uploadSuccess.classList.add('show');
+                    atsAnalysisBtn.disabled = !uploadedFileData.ready;
+
+                } catch (error) {
+                    uploadLoading.style.display = 'none';
+                    showError('Failed to upload CV: ' + error.message);
+                }
+            }
+
+            function showError(message) {
+                hideAlerts();
+                document.getElementById('errorMessage').textContent = message;
+                uploadError.classList.add('show');
+            }
+
+            function hideAlerts() {
+                uploadSuccess.classList.remove('show');
+                uploadError.classList.remove('show');
+            }
+        }
+
+        function initializeFormValidations() {
+            // Enable buttons when required fields are filled
+            const experienceLevel = document.getElementById('experienceLevel');
+            const atsAnalysisBtn = document.getElementById('atsAnalysisBtn');
+            
+            const careerTimeHorizon = document.getElementById('careerTimeHorizon');
+            const careerTargetRole = document.getElementById('careerTargetRole');
+            const careerPlanBtn = document.getElementById('careerPlanBtn');
+            
+            const roadmapDuration = document.getElementById('roadmapDuration');
+            const roadmapGoal = document.getElementById('roadmapGoal');
+            const roadmapBtn = document.getElementById('roadmapBtn');
+
+            // ATS Checker validation
+            if (experienceLevel) {
+                experienceLevel.addEventListener('change', function() {
+                    atsAnalysisBtn.disabled = !this.value || !uploadedFileData;
+                });
+            }
+
+            // Career Planning validation
+            if (careerTimeHorizon && careerTargetRole && careerPlanBtn) {
+                function validateCareerForm() {
+                    careerPlanBtn.disabled = !(careerTimeHorizon.value && careerTargetRole.value.trim() && uploadedFileData && uploadedFileData.ready);
+                }
+                
+                careerTimeHorizon.addEventListener('change', validateCareerForm);
+                careerTargetRole.addEventListener('input', validateCareerForm);
+            }
+
+            // Roadmap validation
+            if (roadmapDuration && roadmapGoal && roadmapBtn) {
+                function validateRoadmapForm() {
+                    roadmapBtn.disabled = !(roadmapDuration.value && roadmapGoal.value.trim() && uploadedFileData && uploadedFileData.ready);
+                }
+                
+                roadmapDuration.addEventListener('change', validateRoadmapForm);
+                roadmapGoal.addEventListener('input', validateRoadmapForm);
+            }
+        }
+
+        // Enhanced Chat functionality
+        function initializeChatSystem() {
+            const chatInput = document.getElementById('chatInput');
+            const chatSendBtn = document.getElementById('chatSendBtn');
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+    
+            // Dinamik welcome mesajı
+            const welcomeMessage = document.createElement('div');
+            welcomeMessage.className = 'message ai-message';
+            
+            const userName = userProfileManager.getProfile().displayName.split(' ')[0];
+            
+            welcomeMessage.innerHTML = `
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    <p>Hi ${userName}! I'm your CV Career Coach. I can help you with:</p>
+                    <ul>
+                        <li>ATS-friendly CV optimization</li>
+                        <li>Career planning and development</li>
+                        <li>Learning roadmap creation</li>
+                        <li>Interview preparation</li>
+                    </ul>
+                    <p>What would you like to work on today?</p>
+                </div>
+                <div class="message-time">Just now</div>
+            `;
+            
+            chatMessages.appendChild(welcomeMessage);
+
+            async function sendMessage() {
+                const message = chatInput.value.trim();
+                if (!message) return;
+
+                // Add user message (yalnızca burada eklenir)
+                addChatMessage(message, 'user');
+                chatInput.value = '';
+
+                // Show typing indicator
+                showTypingIndicator();
+
+                try {
+                    // Send message to API (sendChatMessage içinde kullanıcı mesajı ekleme kaldırıldı)
+                    await sendChatMessage(message);
+                } catch (error) {
+                    hideTypingIndicator();
+                    addChatMessage('Sorry, I encountered an error. Please try again.', 'ai');
+                }
+            }
+
+            function addChatMessage(content, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                
+                const avatar = document.createElement('div');
+                avatar.className = 'message-avatar';
+                if (sender === 'user') {
+                    // UserProfileManager'dan dinamik avatar al
+                    const userProfile = userProfileManager.getProfile();
+                    avatar.textContent = userProfile.displayName.charAt(0).toUpperCase();
+                } else {
+                    avatar.textContent = '🤖';
+                }
+                  
+                const messageContent = document.createElement('div');
+                messageContent.className = 'message-content';
+                
+                if (typeof content === 'string') {
+                    if (sender === 'ai') {
+                        messageContent.innerHTML = renderMarkdown(normalizeMarkdownStructure(content));
+                    } else {
+                        messageContent.innerHTML = `<p>${escapeHtml(content)}</p>`;
+                    }
+                } else {
+                    messageContent.appendChild(content);
+                }
+                
+                const messageTime = document.createElement('div');
+                messageTime.className = 'message-time';
+                messageTime.textContent = new Date().toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                messageDiv.appendChild(avatar);
+                messageDiv.appendChild(messageContent);
+                messageDiv.appendChild(messageTime);
+                
+                chatMessages.appendChild(messageDiv);
+                scrollToBottom();
+            }
+
+            function showTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'typing-indicator';
+                typingDiv.id = 'typingIndicator';
+                
+                const avatar = document.createElement('div');
+                avatar.className = 'message-avatar';
+                avatar.textContent = '🤖';
+                
+                const dotsDiv = document.createElement('div');
+                dotsDiv.className = 'typing-dots';
+                dotsDiv.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+                
+                typingDiv.appendChild(avatar);
+                typingDiv.appendChild(dotsDiv);
+                
+                chatMessages.appendChild(typingDiv);
+                scrollToBottom();
+            }
+
+            function hideTypingIndicator() {
+                const typingIndicator = document.getElementById('typingIndicator');
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                }
+            }
+
+            function scrollToBottom() {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Event listeners
+            chatSendBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Make addChatMessage available globally
+            window.addChatMessage = addChatMessage;
+            window.hideTypingIndicator = hideTypingIndicator;
+        }
+
+        // Connection status monitoring
+        function monitorConnectionStatus() {
+            const statusIndicator = document.createElement('div');
+            statusIndicator.id = 'connectionStatus';
+            statusIndicator.style.cssText = `
+                position: fixed;
+                top: 10px;
+                right: 10px;
+                padding: 8px 16px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 500;
+                color: white;
+                z-index: 1000;
+                display: none;
+            `;
+            document.body.appendChild(statusIndicator);
+
+            // Update status based on WebSocket connection
+            function updateConnectionStatusLocal() {
+                if (!websocket) {
+                    statusIndicator.style.background = 'var(--danger-color)';
+                    statusIndicator.textContent = 'Disconnected';
+                    statusIndicator.style.display = 'block';
+                } else if (websocket.readyState === WebSocket.OPEN) {
+                    statusIndicator.style.background = 'var(--success-color)';
+                    statusIndicator.textContent = 'Connected';
+                    setTimeout(() => {
+                        statusIndicator.style.display = 'none';
+                    }, 3000);
+                } else if (websocket.readyState === WebSocket.CONNECTING) {
+                    statusIndicator.style.background = 'var(--warning-color)';
+                    statusIndicator.textContent = 'Connecting...';
+                    statusIndicator.style.display = 'block';
+                } else {
+                    statusIndicator.style.background = 'var(--danger-color)';
+                    statusIndicator.textContent = 'Connection Lost';
+                    statusIndicator.style.display = 'block';
+                }
+            }
+
+            setInterval(updateConnectionStatusLocal, 5000);
+            updateConnectionStatusLocal();
+        }
+
+        // Initialize connection monitoring
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(monitorConnectionStatus, 1000);
+        });
+        function showAnalysisProgress(message) {
+            const sections = ['atsResults', 'careerResults', 'roadmapResults'];
+            
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section && section.classList.contains('show')) {
+                    const statusIndicator = section.querySelector('.status-indicator');
+                    if (statusIndicator) {
+                        statusIndicator.style.display = 'flex';
+                        const span = statusIndicator.querySelector('span');
+                        if (span) span.textContent = message;
+                    }
+                }
+            });
+        }
+
+        function updateConnectionStatus(status) {
+            let statusIndicator = document.getElementById('connectionStatus');
+            
+            if (!statusIndicator) {
+                statusIndicator = document.createElement('div');
+                statusIndicator.id = 'connectionStatus';
+                statusIndicator.style.cssText = `
+                    position: fixed;
+                    top: 10px;
+                    right: 10px;
+                    padding: 8px 16px;
+                    border-radius: 20px;
+                    font-size: 12px;
+                    font-weight: 500;
+                    color: white;
+                    z-index: 1000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(statusIndicator);
+            }
+
+            switch(status) {
+                case 'connected':
+                    statusIndicator.style.background = 'var(--success-color)';
+                    statusIndicator.textContent = '🟢 Connected';
+                    setTimeout(() => {
+                        statusIndicator.style.opacity = '0';
+                    }, 3000);
+                    break;
+                    
+                case 'disconnected':
+                    statusIndicator.style.background = 'var(--warning-color)';
+                    statusIndicator.textContent = '🟡 Reconnecting...';
+                    statusIndicator.style.opacity = '1';
+                    break;
+                    
+                case 'error':
+                case 'failed':
+                    statusIndicator.style.background = 'var(--danger-color)';
+                    statusIndicator.textContent = '🔴 Connection Failed';
+                    statusIndicator.style.opacity = '1';
+                    break;
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 50px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 1001;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            `;
+            
+            notification.style.background = type === 'success' ? 
+                'var(--success-color)' : 'var(--danger-color)';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Initialize WebSocket on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            userProfileManager = new UserProfileManager();
+            initializeApp();
+            
+            // Start WebSocket connection
+            setTimeout(() => {
+                initializeWebSocket();
+            }, 500);
+        });
+    </script>
+</body>
+</html> 
